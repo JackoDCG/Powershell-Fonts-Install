@@ -1,0 +1,16 @@
+$Path = "c:\t\script.ps1"
+
+$tokens = $null
+$parseErrors = $null
+
+[System.Management.Automation.Language.Parser]::ParseFile(
+    $Path,
+    [ref]$tokens,
+    [ref]$parseErrors
+) | Out-Null
+
+if ($parseErrors.Count -eq 0) {
+    Write-Host "No PowerShell syntax errors found." -ForegroundColor Green
+} else {
+    $parseErrors | Format-List Message, Extent
+}
